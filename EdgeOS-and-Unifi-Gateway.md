@@ -1,6 +1,3 @@
-EdgeOS and Unifi Gateway
-========================
-
 Installation
 ------------
 
