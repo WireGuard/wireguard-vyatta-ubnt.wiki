@@ -120,7 +120,7 @@ Binaries
 
 Prebuilt binaries are available under [releases](https://github.com/WireGuard/wireguard-vyatta-ubnt/releases).
 
-The binaries are statically linked against [musl libc](https://www.musl-libc.org/) to mitigate potential issues with Ubiquiti EdgeOS's outdated glibc.
+The binaries are statically linked against [musl libc](https://musl.libc.org) to mitigate potential issues with Ubiquiti EdgeOS's outdated glibc.
 
 ---
 
