@@ -168,30 +168,32 @@ The setup script must be run every time the system is rebooted to link the wireg
 * For the UDM or UDM Pro, install UDM Utilities on-boot-script by following the instructions [here](https://github.com/boostchicken/udm-utilities/tree/master/on-boot-script), then create a boot script under `/mnt/data/on_boot.d/99-setup-wireguard.sh` and fill it with the following contents. Remember to run `chmod +x /mnt/data/on_boot.d/99-setup-wireguard.sh` afterwards.
 
     <details>
-        <summary>Click here to see the boot script.</summary>
+    <summary>Click here to see the boot script.</summary>
 
-      #!/bin/sh
-      /mnt/data/wireguard/setup_wireguard.sh
+    ```sh
+    #!/bin/sh
+    /mnt/data/wireguard/setup_wireguard.sh
+    ```
 
     </details>
 
 * For the UDM-SE or UDR, create a systemd boot service to run the setup script at boot. Create a service file under `/etc/systemd/system/setup-wireguard.service` and fill it with the following contents. After creating the service, run `systemctl daemon-reload && systemctl enable setup-wireguard` to enable the service on boot.
     <details>
-        <summary>Click here to see the boot service.</summary>
+    <summary>Click here to see the boot service.</summary>
 
-      #!/bin/sh
-      [Unit]
-      Description=Run wireguard setup script
-      Wants=network.target
-      After=network.target
+    ```ini
+    [Unit]
+    Description=Run wireguard setup script
+    Wants=network.target
+    After=network.target
 
-      [Service]
-      Type=oneshot
-      ExecStartPre=sh -c 'DIR="$(find /mnt/data/wireguard /data/wireguard -maxdepth 1 -type d -name "wireguard" 2>/dev/null | head -n1)"; ln -sf "$DIR/setup_wireguard.sh" /etc'
-      ExecStart=/etc/setup_wireguard.sh
+    [Service]
+    Type=oneshot
+    ExecStart=sh -c 'WGDIR="$(find /mnt/data/wireguard /data/wireguard -maxdepth 1 -type d -name "wireguard" 2>/dev/null | head -n1)"; "$WGDIR/setup_wireguard.sh"'
 
-      [Install]
-      WantedBy=multi-user.target
+    [Install]
+    WantedBy=multi-user.target
+    ```
 
     </details>
 
