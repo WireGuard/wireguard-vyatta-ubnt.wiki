@@ -14,14 +14,14 @@ Installation
 
 2. Extract the files to your data directory and run the setup script.
 
-    * For the UDM/P, UDM-SE, or UXG-Pro, extract the files into `/mnt/data/wireguard`
+    * For the UDM/P or UXG-Pro, extract the files into `/mnt/data/wireguard`
 
         ```sh
         tar -C /mnt/data -xvf UnifiOS-wireguard.tar.gz
         /mnt/data/wireguard/setup_wireguard.sh
         ```
 
-    * For the UDR, extract the files into `/data/wireguard`
+    * For the UDM-SE or UDR, extract the files into `/data/wireguard`
 
         ```sh
         tar -C /data -xvf UnifiOS-wireguard.tar.gz
