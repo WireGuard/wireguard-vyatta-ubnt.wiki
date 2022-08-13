@@ -9,7 +9,7 @@ curl -OL https://github.com/WireGuard/wireguard-vyatta-ubnt/releases/download/${
 sudo dpkg -i ${BOARD}-${RELEASE}.deb
 ```
 
-After you will have be able to create a `wireguard` interface (`show interfaces`).
+After the installation, you will be able to create `wireguard` interfaces (`show interfaces`). See [Usage](#Usage).
 
 ---
 
