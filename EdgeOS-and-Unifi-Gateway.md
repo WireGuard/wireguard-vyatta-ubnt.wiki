@@ -1,3 +1,8 @@
+Wizard for EdgeOS
+-----------------
+
+For easy installation and configuration on EdgeOS you might want to use the [wizard by @vchrizz](https://github.com/vchrizz/ER-wizard-WireGuard). Please see the wizards README for more information.
+
 Installation
 ------------
 
